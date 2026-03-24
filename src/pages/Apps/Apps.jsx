@@ -1,7 +1,7 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
-import noApps from '../../assets/ChatGPT Image Mar 24, 2026, 11_07_44 AM.png'
+import noApps from "../../assets/ChatGPT Image Mar 24, 2026, 11_07_44 AM.png";
 
 export default function Apps() {
   const [data, setData] = useState([]);
@@ -29,8 +29,6 @@ export default function Apps() {
       )
     : data;
 
-   
-
   return (
     <div className="mt-10 w-11/12 mx-auto">
       <div className="space-y-3">
@@ -42,7 +40,10 @@ export default function Apps() {
         </p>
 
         <div className="flex justify-between">
-          <h1><span className="font-bold">({filteredApps.length})</span> Apps Found</h1>
+          <h1>
+            <span className="font-bold">({filteredApps.length})</span> Apps
+            Found
+          </h1>
           <input
             type="text"
             className="border-gray-500 border-2 p-2 rounded-xl"
@@ -55,43 +56,43 @@ export default function Apps() {
         </div>
       </div>
 
-    {
-      filteredApps.length !== 0 ?   <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-5">
-        {filteredApps.map((singleApp) => (
-          <Link
-            to={`/appDetails/${singleApp.id}`}
-            class=" bg-white rounded-xl shadow-md p-3"
-          >
-            <div class="">
-              <img
-                className="h-72 w-full mx-auto object-cover"
-                src={singleApp.image}
-                alt=""
-                srcset=""
-              />
-            </div>
+      {filteredApps.length !== 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-5">
+          {filteredApps.map((singleApp) => (
+            <Link
+              to={`/appDetails/${singleApp.id}`}
+              class=" bg-white rounded-xl shadow-md p-3"
+            >
+              <div class="">
+                <img
+                  className="h-72 w-full mx-auto object-cover"
+                  src={singleApp.image}
+                  alt=""
+                  srcset=""
+                />
+              </div>
 
-            <h3 class="text-lg font-bold mt-3 text-gray-800">
-              {singleApp.title}
-            </h3>
+              <h3 class="text-lg font-bold mt-3 text-gray-800">
+                {singleApp.title}
+              </h3>
 
-            <div class="flex items-center justify-between mt-3 text-xs">
-              <span class="flex items-center gap-1 text-green-600 bg-green-100 px-2 py-0.5 rounded">
-                ⬇ {singleApp.downloads}
-              </span>
+              <div class="flex items-center justify-between mt-3 text-xs">
+                <span class="flex items-center gap-1 text-green-600 bg-green-100 px-2 py-0.5 rounded">
+                  ⬇ {singleApp.downloads}
+                </span>
 
-              <span class="flex items-center gap-1 text-orange-500 bg-orange-100 px-2 py-0.5 rounded">
-                ★ {singleApp.ratingAvg}
-              </span>
-            </div>
-          </Link>
-        ))}
-      </div>:  <div className='flex justify-center items-center'>
-           <img className="h-80 w-96" src={noApps} />
-            
-           
-          </div>
-    }
+                <span class="flex items-center gap-1 text-orange-500 bg-orange-100 px-2 py-0.5 rounded">
+                  ★ {singleApp.ratingAvg}
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <div className="flex justify-center items-center">
+          <img className="h-80 w-96" src={noApps} />
+        </div>
+      )}
     </div>
   );
 }

@@ -29,6 +29,6 @@ Users can browse all available apps, view detailed information, and quickly find
 - 🎯 React Icons
 - 🔔 React Toastify
 
-🧑‍💻 Author
+# 🧑‍💻 Author
 
 Developed By Jahed Ahmed Munna

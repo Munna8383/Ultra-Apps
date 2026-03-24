@@ -32,7 +32,7 @@ function Banner() {
       </div>
 
       <div className='mt-8'>
-      <div className=' w-2xl mx-auto'><img  src={hero} /></div>
+      <div className='w-80 lg:w-2xl mx-auto'><img  src={hero} /></div>
       </div>
 
       <div class="w-full bg-linear-to-r from-purple-600 to-indigo-600 py-16 text-white text-center">
